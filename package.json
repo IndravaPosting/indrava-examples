@@ -1,0 +1,13 @@
+{
+  "name": "indrava-examples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Recipes for the Indrava API",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "npm test"
+  }
+}

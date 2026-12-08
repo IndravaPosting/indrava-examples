@@ -1,0 +1,20 @@
+# Copy to .github/workflows/announce-release.yml in the repository whose releases you announce.
+# Repository secret: INDRAVA_API_KEY. Repository variable: INDRAVA_CHANNEL_IDS (comma separated).
+name: Announce release
+on:
+  release:
+    types: [published]
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: IndravaPosting/indrava-examples
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node github-release-crosspost/release-post.mjs
+        env:
+          INDRAVA_API_KEY: ${{ secrets.INDRAVA_API_KEY }}
+          CHANNEL_IDS: ${{ vars.INDRAVA_CHANNEL_IDS }}
